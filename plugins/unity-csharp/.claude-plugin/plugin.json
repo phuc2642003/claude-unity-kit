@@ -1,0 +1,8 @@
+{
+  "name": "unity-csharp",
+  "version": "1.0.0",
+  "description": "Coding standard for Unity C#: architecture principles, Unity object rules, size and shape, style, tests.",
+  "author": {
+    "name": "phuclh"
+  }
+}
