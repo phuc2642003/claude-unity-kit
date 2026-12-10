@@ -38,6 +38,17 @@ To have the whole team get them, commit this in the project's `.claude/settings.
 }
 ```
 
+## Upload as files (Claude "Upload a plugin")
+
+The upload takes one plugin per archive, so the repo zip is rejected. Build one zip per plugin:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\package-plugins.ps1
+```
+
+Upload `dist\unity-csharp.zip`, `dist\vgf-codebase.zip` and `dist\dev-workflow.zip`. Upload `unity-csharp` too:
+`vgf-codebase` depends on it.
+
 ## Project side
 
 The plugins hold what is shared. Each project's `CLAUDE.md` keeps only its own facts: assemblies and folders, DI scopes,
