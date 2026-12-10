@@ -16,7 +16,7 @@
     {
       "name": "unity-csharp",
       "source": "./plugins/unity-csharp",
-      "description": "Coding standard for Unity C#: architecture principles, Unity object rules, size and shape, style, tests."
+      "description": "Coding standard for Unity C#: architecture principles, Unity object rules, size and shape, style, tests; iOS / Android cross-platform rules."
     },
     {
       "name": "vgf-codebase",

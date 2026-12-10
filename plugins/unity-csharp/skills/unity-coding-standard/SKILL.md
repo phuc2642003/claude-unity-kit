@@ -6,7 +6,8 @@ description: Coding standard for Unity C# - design principles, Unity object rule
 # Unity C# coding standard
 
 Project specifics (assemblies, base classes, DI scopes, folders) are in the project's `CLAUDE.md`. If the project uses
-V-GameFoundation, also follow `vgf-codebase:vgf-standard`.
+V-GameFoundation, also follow `vgf-codebase:vgf-standard`. Code with `UNITY_IOS` / `UNITY_ANDROID`, native SDKs or
+platform flows also follows `unity-csharp:cross-platform`.
 
 ## Design
 
@@ -67,3 +68,4 @@ Go through it for every diff before reporting work as done:
 6. File, class and method sizes within limits; one public type per file.
 7. Style, comments and names as above; no dead or commented-out code.
 8. Tests for the pure logic.
+9. Platform-specific code passes the `unity-csharp:cross-platform` checklist.
