@@ -69,5 +69,7 @@ Typical order: data / domain / service / tests (often delegated) → integration
 - Read every diff, the subagent's included, against the coding standard skills and the plan. Fix what does not match.
 - Run `/simplify` and fix what it finds.
 - Update the feature doc so it describes the behaviour as built.
+- If the work taught a rule that would hold in other projects (a trap, a convention the user corrected), propose adding it
+  to the kit with `/dev-workflow:update-kit`.
 - Report: what changed (files, one line each), what differs from the plan and why, what is not verified (compile, tests,
   Play mode, Inspector wiring), and what the user still has to do (sheet columns, prefab wiring, I2 terms).

@@ -4,7 +4,7 @@ Claude Code plugin marketplace with the team's workflow and coding standards for
 
 | Plugin | Contents |
 |---|---|
-| `dev-workflow` | `/dev-workflow:feature-workflow <task>`: clarify → plan → approval → implement (delegating large decided work to the `implementer` subagent) → review. Agent `dev-workflow:implementer`. |
+| `dev-workflow` | `/dev-workflow:feature-workflow <task>`: clarify → plan → approval → implement (delegating large decided work to the `implementer` subagent) → review. `/dev-workflow:update-kit <rule>`: move a rule into this kit. Agent `dev-workflow:implementer`. |
 | `unity-csharp` | Skill `unity-coding-standard`: design principles, Unity object rules, size and shape, style, tests, review checklist. |
 | `vgf-codebase` | Skills `vgf-standard` (VContainer, MVP screens, signals, BlueprintFlow CSV) and `logging` (`LogService`). Depends on `unity-csharp`. |
 
@@ -13,7 +13,7 @@ Claude Code plugin marketplace with the team's workflow and coding standards for
 In a Claude Code session in the project:
 
 ```
-/plugin marketplace add <git URL of this repo>
+/plugin marketplace add phuc2642003/claude-unity-kit
 /plugin install dev-workflow@claude-unity-kit
 /plugin install vgf-codebase@claude-unity-kit
 ```
@@ -27,7 +27,7 @@ To have the whole team get them, commit this in the project's `.claude/settings.
 {
   "extraKnownMarketplaces": {
     "claude-unity-kit": {
-      "source": { "source": "git", "url": "<git URL of this repo>" }
+      "source": { "source": "github", "repo": "phuc2642003/claude-unity-kit" }
     }
   },
   "enabledPlugins": {
@@ -45,5 +45,6 @@ base classes to extend, the feature docs folder, data paths, known oversize file
 
 ## Changing a rule
 
-Edit the skill here, bump `version` in the plugin's `.claude-plugin/plugin.json`, push. Projects pick it up with
+From any project: `/dev-workflow:update-kit <rule>`. It picks the plugin, edits this clone (never the installed cache),
+bumps the version, and commits and pushes after you approve the diff. Projects pick it up with
 `/plugin marketplace update claude-unity-kit`.
