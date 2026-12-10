@@ -22,7 +22,12 @@ The coding standard comes from the installed standard skills (`unity-csharp:unit
 
 ## 2. Plan
 
-Write the plan into the feature doc (create it if missing). It names:
+- Switch to plan mode (`EnterPlanMode`) before writing the plan, so nothing is edited until the user approves it.
+- Present the plan with `ExitPlanMode` and wait for the approval. Do not edit any file, start an `implementer` or run a
+  changing command before it.
+- Once approved, write the plan into the feature doc (create it if missing).
+
+The plan names:
 
 - new classes and interfaces, and the existing ones extended (base class, service, pattern);
 - who owns what, the DI scope each one is registered in, and how they communicate (signals, events);
@@ -33,8 +38,8 @@ Write the plan into the feature doc (create it if missing). It names:
 If the change needs a special case (`if (x is SomeType)`, a flag, a `switch` on a type), raise it as a design question in
 the plan instead of planning the special case.
 
-**Gate:** the user approves the plan. Revise and ask again until they do. A small change (under ~3 files, no new class)
-can skip the doc: give the plan in chat and wait for the OK.
+**Gate:** the user approves the plan in plan mode. Revise and present again until they do. A small change (under ~3
+files, no new class) can skip the feature doc, but not plan mode or the approval.
 
 ## 3. Size the work and decide who does it
 
