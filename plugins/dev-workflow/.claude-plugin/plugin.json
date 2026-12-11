@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Clarify, plan, wait for approval, implement (delegating large decided work to the implementer subagent), review.",
   "author": {
     "name": "phuclh"

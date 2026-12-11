@@ -66,15 +66,25 @@ Typical order: data / domain / service / tests (often delegated) → integration
 
 - Stay inside the approved plan. A decision the plan does not cover (new class, different scope, new CSV column, special
   case): stop and ask the user.
+- Ask again even after approval, unless the plan named that exact item: deleting files or data, a change that breaks
+  serialized data or a save format, a public API change, a destructive git command, widening the scope. "Continue" keeps
+  the approved scope; it never widens it.
+- Leave the user's uncommitted changes alone. No cleanup, renames or reformatting bundled into the change.
 - Follow the coding standard skills while writing, not only at review.
 - Do not commit unless the user asks.
 
 ## 5. Review and close
 
 - Read every diff, the subagent's included, against the coding standard skills and the plan. Fix what does not match.
+  Every hunk belongs to the approved work; a subagent's report is not evidence, its diff is.
 - Run `/simplify` and fix what it finds.
 - Update the feature doc so it describes the behaviour as built.
 - If the work taught a rule that would hold in other projects (a trap, a convention the user corrected), propose adding it
   to the kit with `/dev-workflow:update-kit`.
 - Report: what changed (files, one line each), what differs from the plan and why, what is not verified (compile, tests,
   Play mode, Inspector wiring), and what the user still has to do (sheet columns, prefab wiring, I2 terms).
+- Each check in the report is *ran + passed*, *ran + failed* or *not run (why)*, with its evidence:
+  - "Tests pass" needs the runner output with the number of tests run; zero tests run is not a pass.
+  - "Compiles" needs Unity's compile result; reading the code is not compiling it.
+  - A timeout or abort is not a result. Never change a test's expectation to make it pass.
+  - "Already broken before" needs it failing on the unchanged code.

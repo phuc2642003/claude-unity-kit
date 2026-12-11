@@ -1,6 +1,6 @@
 {
   "name": "unity-csharp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Coding standard for Unity C#: architecture principles, Unity object rules, size and shape, style, tests; iOS / Android cross-platform rules.",
   "author": {
     "name": "phuclh"
