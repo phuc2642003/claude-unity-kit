@@ -33,8 +33,10 @@ helper). The BlueprintFlow framework is in `Assets/V-GameFoundation/Scripts/Serv
 ## Convert at the boundary
 
 - The reader gets a `ToDefs()` / `ToSpecs()` / `Build...()` method that turns records into immutable domain types.
-- The domain types are registered in the scope (e.g. `new ItemCatalog(resolver.Resolve<ItemBlueprint>().ToDefs())`), and
-  gameplay and UI code depends on them, not on records.
+- The domain types are built once, in Root, by the owning module's installer (e.g.
+  `builder.Register<IItemCatalog>(r => new ItemCatalog(r.Resolve<ItemBlueprint>().ToDefs()), Lifetime.Singleton)`), and
+  gameplay and UI code depends on them, not on records. Readers are re-read into the same Root instances, so the built
+  data stays valid across reboots. A type used by one owner only is built by that owner, not registered.
 - Older services that inject blueprints directly: do not add more of these. When touching one, move it toward a domain
   type if the change is small enough; otherwise leave it as it is.
 
@@ -57,3 +59,8 @@ Never mutate a reader or a record. Runtime state belongs to services and the sav
 
 EditMode tests load the real CSV with `reader.DeserializeFromCsv(File.ReadAllText(<path of the CSV>))` and check the
 conversion and validation. A new table or conversion gets such a test.
+
+- A test on the real data checks that it loads and is valid (ids exist, ranges sane), **never a tuned value**: GD
+  retunes the sheet and the test would break for no bug.
+- A mechanism (every N seconds, each enemy hit once) is tested on data the test builds itself. A number copied from the
+  sheet into a test is deleted.

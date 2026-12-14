@@ -21,7 +21,7 @@
     {
       "name": "vgf-codebase",
       "source": "./plugins/vgf-codebase",
-      "description": "Rules for code built on V-GameFoundation: VContainer DI, MVP screens, signals, BlueprintFlow CSV data, LogService."
+      "description": "Rules for code built on V-GameFoundation: VContainer scopes and modules, MVP screens, signals, boot-loaded assets, BlueprintFlow CSV data, LogService."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "vgf-codebase",
-  "version": "1.0.0",
-  "description": "Rules for code built on V-GameFoundation: VContainer DI, MVP screens, signals, BlueprintFlow CSV data, LogService.",
+  "version": "1.1.0",
+  "description": "Rules for code built on V-GameFoundation: VContainer scopes and modules, MVP screens, signals, boot-loaded assets, BlueprintFlow CSV data, LogService.",
   "author": {
     "name": "phuclh"
   },

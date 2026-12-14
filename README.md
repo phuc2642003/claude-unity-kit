@@ -6,7 +6,7 @@ Claude Code plugin marketplace with the team's workflow and coding standards for
 |---|---|
 | `dev-workflow` | `/dev-workflow:feature-workflow <task>`: clarify → plan → approval → implement (delegating large decided work to the `implementer` subagent) → review. `/dev-workflow:bugfix <bug>`: expected vs actual → evidence → cause → fix at the owner → reproduction fails before, passes after. `/dev-workflow:update-kit <rule>`: move a rule into this kit. `/dev-workflow:session-handoff [focus]`: package the session into one prompt for a new session. Agent `dev-workflow:implementer`. |
 | `unity-csharp` | Skill `unity-coding-standard`: design principles, Unity object rules, serialized data, lifecycle and async, state, size and shape, style, tests, review checklist. Skill `cross-platform`: iOS / Android rules (adapters, `#if` branches, defines, per-platform config, native flows, iOS App Review traps). |
-| `vgf-codebase` | Skills `vgf-standard` (VContainer, MVP screens, signals, BlueprintFlow CSV) and `logging` (`LogService`). Depends on `unity-csharp`. |
+| `vgf-codebase` | Skills `vgf-standard` (VContainer scopes, lifetimes and module installers, MVP screens, signals, boot-loaded assets, BlueprintFlow CSV) and `logging` (`LogService`). Depends on `unity-csharp`. |
 
 ## Install in a project
 
